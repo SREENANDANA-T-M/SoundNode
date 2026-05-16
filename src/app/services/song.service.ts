@@ -11,7 +11,7 @@ import { Song } from '../models/song';
 })
 export class SongService {
 
-  apiUrl = 'http://localhost:5000/api/songs';
+  apiUrl = 'https://soundnode-3.onrender.com/api/songs';
 
   constructor(private http: HttpClient) {}
 

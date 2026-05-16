@@ -8,7 +8,7 @@ import { HttpClient } from '@angular/common/http';
 
 export class PlaylistService {
 
-  apiUrl = 'http://localhost:5000/api/playlists';
+  apiUrl = 'https://soundnode-3.onrender.com/api/playlists';
 
   constructor(private http: HttpClient) {}
 

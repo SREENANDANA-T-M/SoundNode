@@ -12,7 +12,7 @@ import { Song } from '../models/song';
 
 export class FavoriteService {
 
-  apiUrl = 'http://localhost:5000/api/favorites';
+  apiUrl = 'https://soundnode-3.onrender.com/api/favorites';
 
   constructor(
     private http: HttpClient
