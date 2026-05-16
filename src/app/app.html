@@ -1,0 +1,27 @@
+<div class="h-screen bg-black text-white flex flex-col">
+
+  <!-- Main Layout -->
+  <div class="flex flex-1 overflow-hidden">
+
+    <!-- Sidebar -->
+    <app-sidebar></app-sidebar>
+
+    <!-- Main Content -->
+    <div class="flex-1 bg-zinc-900 overflow-y-auto">
+
+      <!-- Header -->
+      <app-header></app-header>
+
+      <!-- Pages -->
+      <div class="p-6">
+        <router-outlet></router-outlet>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer Player -->
+  <app-player-bar></app-player-bar>
+
+</div>

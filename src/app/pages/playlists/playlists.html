@@ -1,0 +1,63 @@
+<div class="p-8">
+
+    <!-- Title -->
+    <h1 class="text-5xl font-bold text-white mb-10">
+        Playlists 🎵
+    </h1>
+
+
+
+    <!-- Create Playlist -->
+    <div class="flex gap-4 mb-10">
+
+        <input type="text" [(ngModel)]="playlistName" placeholder="Playlist name..."
+            class="bg-zinc-800 text-white px-5 py-3 rounded-full w-96 outline-none" />
+
+        <button type="button" (click)="createPlaylist()"
+            class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full font-bold transition">
+            Create
+        </button>
+
+    </div>
+
+
+    <!-- Empty State -->
+    <div *ngIf="playlists.length === 0" class="text-zinc-400 text-lg">
+        No playlists created yet 🎵
+    </div>
+
+
+
+    <!-- Playlist Cards -->
+    <!-- Playlist Cards -->
+    <div class="flex gap-6 flex-wrap">
+
+        <div *ngFor="let playlist of playlists" class="bg-zinc-800 p-6 rounded-xl w-72">
+
+            <h2 class="text-white text-2xl font-bold">
+                {{ playlist.name }}
+            </h2>
+
+            <p class="text-zinc-400 mt-2 mb-4">
+                {{ playlist.songs.length }} songs
+            </p>
+
+            <!-- Song Names -->
+            <div class="flex flex-col gap-2 mb-4">
+
+                <p *ngFor="let song of playlist.songs" class="text-sm text-zinc-300 bg-zinc-700 px-3 py-2 rounded-lg">
+                    {{ song.title || song }}
+                </p>
+
+            </div>
+
+            <button (click)="deletePlaylist(playlist._id!)"
+                class="mt-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full">
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

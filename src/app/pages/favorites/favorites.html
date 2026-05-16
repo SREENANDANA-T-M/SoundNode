@@ -1,0 +1,71 @@
+<div class="p-8">
+
+  <h1 class="text-5xl font-bold text-white mb-10">
+    Favorite Songs ❤️
+  </h1>
+
+
+
+  <!-- Loading -->
+
+  <div
+    *ngIf="loading"
+    class="text-white text-xl"
+  >
+    Loading favorites...
+  </div>
+
+
+
+  <!-- Empty -->
+
+  <div
+    *ngIf="!loading && favorites.length === 0"
+    class="text-zinc-400 text-xl"
+  >
+    No favorite songs yet.
+  </div>
+
+
+
+  <!-- Favorite Cards -->
+
+  <div
+    *ngIf="!loading"
+    class="flex gap-6 flex-wrap"
+  >
+
+    <div
+      *ngFor="let song of favorites"
+      class="bg-zinc-800 p-4 rounded-xl w-52"
+    >
+
+      <img
+        [src]="song.cover"
+        class="w-full h-44 object-cover rounded-lg"
+      />
+
+
+
+      <h2 class="text-white font-bold mt-4">
+        {{ song.title }}
+      </h2>
+
+
+
+      <p class="text-zinc-400">
+        {{ song.artist }}
+      </p>
+
+      <button
+  (click)="removeFavorite(song._id!)"
+  class="mt-4 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full"
+>
+  Remove
+</button>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,31 @@
+import { Routes } from '@angular/router';
+
+import { Home } from './pages/home/home';
+
+import { Search } from './pages/search/search';
+
+import { Playlists } from './pages/playlists/playlists';
+import { Favorites } from './pages/favorites/favorites';
+
+export const routes: Routes = [
+
+  {
+    path: '',
+    component: Home
+  },
+
+  {
+    path: 'search',
+    component: Search
+  },
+
+  {
+    path: 'favorites',
+    component: Favorites
+  },
+  {
+  path: 'playlists',
+  component: Playlists
+}
+
+];

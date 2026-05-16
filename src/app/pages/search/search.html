@@ -1,0 +1,61 @@
+<div class="p-8">
+
+  <h1 class="text-5xl font-bold text-white mb-10">
+    Search Music
+  </h1>
+
+  <!-- Search Box -->
+  <div class="flex gap-4 mb-10">
+
+    <input
+      type="text"
+      [(ngModel)]="query"
+      (keyup.enter)="searchSongs()"
+      placeholder="Search songs..."
+      class="bg-zinc-800 text-white px-5 py-3 rounded-full w-96 outline-none"
+    />
+
+    <button
+      (click)="searchSongs()"
+      class="bg-orange-500 text-white px-6 py-3 rounded-full font-bold hover:bg-orange-600 transition"
+    >
+      Search
+    </button>
+
+  </div>
+
+  <!-- Empty State -->
+  <div
+    *ngIf="songs.length === 0"
+    class="text-zinc-400 text-lg"
+  >
+    No songs found
+  </div>
+
+  <!-- Results -->
+  <div class="flex gap-6 flex-wrap">
+
+    <div
+      *ngFor="let song of songs"
+      (click)="playSong(song)"
+      class="bg-zinc-800 p-4 rounded-xl w-52 cursor-pointer hover:bg-zinc-700 transition"
+    >
+
+      <img
+        [src]="song.cover"
+        class="w-full h-44 object-cover rounded-lg"
+      />
+
+      <h2 class="text-white font-bold mt-4">
+        {{ song.title }}
+      </h2>
+
+      <p class="text-zinc-400">
+        {{ song.artist }}
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
